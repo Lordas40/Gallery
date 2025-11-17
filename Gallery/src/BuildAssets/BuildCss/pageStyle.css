@@ -1,0 +1,592 @@
+@import url('https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Lobster&family=Lora:ital,wght@0,400..700;1,400..700&family=Viaoda+Libre&display=swap');
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: 'MedievalSharp', cursive;
+}
+#root {
+  display: flex; 
+  flex-direction: column; 
+  height: 100%;
+}
+.main-content-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+ /*-------------------- Header -----------------------------*/
+ .headerPlace {
+    cursor: pointer;
+    position: fixed;
+    width: 100%;
+    height: 2vh;
+    z-index: 1000;
+    display: flex;             
+    justify-content: center; 
+ }
+.headerPlace.header-hidden:hover::before {
+    content: '';
+    position: absolute;
+    top: -10vh; 
+    left: 0;
+    width: 100%;
+    height: 10vh;
+    background: transparent;
+    box-shadow: 0 40px 110px 40px rgba(255, 255, 255, 0.4); 
+    border-radius: 50%;      
+    filter: blur(40px);       /* soften the edge for shadow */
+    opacity: 1;
+    pointer-events: none;
+    
+}
+.headerPlace.header-hidden {
+  pointer-events: auto; /*  clicks to toggle header */
+}
+.headerPlace.header-visable {
+  pointer-events: none; /* disable click catching */
+}
+.headerPlace.header-visable:hover::before {
+    content: none;
+}
+    
+.header{
+    position: absolute;
+    background-color: rgba(77, 79, 96, 0.5);
+    width: 95%;
+    min-height: 7vh;
+    display: flex;
+    justify-content: space-evenly;
+    box-shadow: 0px 0px 1px 2px rgba(245, 245, 245, 0.7);
+    transition: transform 0.2s ease-out, box-shadow 0.3s ease-in-out;
+    pointer-events: auto;
+    cursor: auto;
+    align-items: center;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+    .header:hover{
+        box-shadow: 0 10px 30px 15px rgba(245, 245, 245, 0.5);
+    }
+    .header.visable {
+        transform: translateY(0); 
+    }
+    .header.hidden {
+        transform: translateY(-100%);
+    }
+    .headerTitle:hover{
+        text-shadow: 2px 2px 20px rgba(40, 42, 138, 0.9);
+        transition: text-shadow 0.3s ease-in-out;
+        cursor: default;
+    }
+
+.linkDiv {
+    display: flex;
+    justify-content: center;
+    max-width: 30%;
+    width: 40vh;
+    align-items: center;
+    padding: 0;
+}
+.linkDiv p {
+    margin: 0;
+    display: inline-flex;
+    gap: 20px;
+    font-size: 1.3em;
+    width: 90%;
+}
+
+ .linkDiv a {
+    text-decoration: none;
+
+    &:link {
+        color: inherit;
+    }
+    &:visited {
+        color: inherit;
+    }
+ }
+.aboutA:hover, .buttonA:hover, .infoA:hover {
+    color: white;
+    text-shadow: 1px 1px 15px rgba(138, 40, 40, 0.9);
+    transform:scale(1.2) ;
+    transition: text-shadow 0.2s ease-in-out, transform 0.2s ease-in-out;   
+}
+ /*-------------------- Main Page -----------------------------*/
+.introduction {
+    height: 58vh;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    color: white;
+    box-shadow: 0 10px 40px rgba(0,0,0);
+}
+.aboutDiv {
+    display: flex;
+    flex-direction: column;
+    height: 70%; 
+    width: 90%;
+    justify-content: center; 
+    align-items: flex-end;
+}
+.aboutDiv p {
+    width: 40%;
+    margin: 0;
+    padding: 0;
+    font-family: "Viaoda Libre", serif;
+}
+.introductionTitle {
+    display: flex;
+    text-align: right;
+    width: 40%;
+    transition: text-shadow 0.8s ease;
+}
+.introductionTitle.highlight {
+    text-shadow: 0 0 12px rgb(255, 0, 0), 0 0 20px orange;
+}
+/*---- Button list------*/
+.buttonList{
+    display: flex;
+    justify-items: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    height: 30vh;
+}
+.buttonList h2 {
+    color: whitesmoke;
+    transition: text-shadow 0.8s ease;
+}
+.buttonList h2.highlight {
+    text-shadow: 0 0 12px red, 0 0 20px orange;
+}
+.buttonList div {
+    width: 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    height: 5vh;
+    margin-top: 30px;
+}
+.characterBtn, .placeBtn, .randombtn {
+    padding: 0;
+    margin: 0;
+    height: 45px;
+    width: 110px;
+    font-size: 1.1em;
+    border-width: 2px;
+    border-radius: 12px;
+    font-family: "Faculty Glyphic", sans-serif;
+}
+.characterBtn {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    padding: 12px 24px;
+    border: 2px solid #213e0ab1;
+    background-color: rgba(199, 186, 145, 0.5);
+    background-image: linear-gradient(120deg,rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);
+    border-radius: 8px;
+    color: black;
+    cursor: pointer;
+    transition: transform 0.3s ease, border-width 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease-in-out, text-shadow 0.3s ease-in-out;
+    isolation: isolate;
+    padding-right: 15px;
+    padding: 0;
+}
+
+.placeBtn {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    padding: 12px 24px;
+    border: 2px solid #213e0ab1;
+    background-color: rgba(165, 220, 225, 0.5);
+    background-image: linear-gradient(90deg,rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);
+    border-radius: 8px;
+    color: black;
+    cursor: pointer;
+    transition: color 0.3s ease-in-out, transform 0.3s ease, border-width 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease-in-out, text-shadow 0.3s ease-in-out;
+    isolation: isolate;
+    padding: 0;
+}
+.randombtn{
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    padding: 12px 24px;
+    border: 2px solid #213e0ab1;
+    background-color: rgba(165, 220, 225, 0.5);
+    background-image: linear-gradient(60deg,rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);
+    border-radius: 8px;
+    color: black;
+    cursor: pointer;
+    transition: color 0.3s ease-in-out, transform 0.3s ease, border-width 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease-in-out, text-shadow 0.3s ease-in-out;
+    isolation: isolate;
+    padding: 0;
+}
+.returnBtn {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    padding: 12px 24px;
+    border: 2px solid #7e1313b1;
+    background-color: rgba(165, 220, 225, 0.5);
+    background-image: linear-gradient(60deg,rgba(88, 68, 94, 0.8),rgba(88, 68, 94, 0.6),
+    rgba(88, 68, 94, 0.4),rgba(88, 68, 94, 0.6),rgba(88, 68, 94, 0.8));
+    border-radius: 40%;
+    color: white;
+    font-size: 1.3em;
+    cursor: pointer;
+    transition: color 0.3s ease-in-out, transform 0.3s ease, border-width 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease-in-out, text-shadow 0.3s ease-in-out;
+    isolation: isolate;
+}
+.addPictureBtn {
+    position: relative; 
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    height: 35px;
+    width: 80px;
+    margin-top: 16px;
+    background-color: transparent;
+    background-image: linear-gradient(60deg,
+    rgba(64, 56, 82, 0.4), rgba(70, 100, 83, 0.4), rgba(58, 79, 88, 0.4));
+    color: white;
+    border-radius: 5px;
+    transition: none;
+}
+    .addPictureBtn::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-color: transparent;
+        background-image: linear-gradient(60deg,
+        rgba(58, 79, 88, 0.4), rgba(70, 100, 83, 0.4), rgba(64, 56, 82, 0.4));
+        opacity: 1;
+        transition: opacity 0.6s ease-in-out;
+        z-index: 1;
+        border-radius: inherit;
+    }
+    .addPictureBtn:hover::after {
+        opacity: 0;
+    }
+    .addPictureBtn span {
+    font-size: 1.1em;
+    }
+    .returnBtn::after{
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(60deg,rgba(88, 68, 94, 0.8),rgba(88, 68, 94, 0.6),
+        rgba(88, 68, 94, 0.4),rgba(88, 68, 94, 0.6),rgba(88, 68, 94, 0.8));
+        opacity: 0;
+        transition: opacity 0.6s ease-in-out;
+        z-index: -1;
+        box-shadow: 0 0 15px rgb(137, 11, 11);
+        text-shadow: 0 0 5px;
+    }
+    .randombtn::after {
+         content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(180deg,rgba(25, 126, 28, 0.8),rgba(108, 193, 111, 0.4),
+        rgba(108, 193, 111, 0.4),rgba(108, 193, 111, 0.4),rgba(108, 193, 111, 0.4),rgba(108, 193, 111, 0.4),
+        rgba(25, 126, 28, 0.8));
+        opacity: 0;
+        transition: opacity 0.6s ease-in-out;
+        z-index: -1;
+        box-shadow: 0 -10px 30px rgba(0,0,0, 0.7);
+        text-shadow: 0 0 5px;
+    }
+    .placeBtn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(180deg,rgba(25, 126, 28, 0.8),rgba(108, 193, 111, 0.4),
+        rgba(108, 193, 111, 0.4),rgba(108, 193, 111, 0.4),rgba(108, 193, 111, 0.4),rgba(108, 193, 111, 0.4),
+        rgba(25, 126, 28, 0.8));
+        opacity: 0;
+        transition: opacity 0.6s ease-in-out;
+        z-index: -1;
+        box-shadow: 0 -10px 30px rgba(0,0,0, 0.7);
+        text-shadow: 0 0 5px;
+    }
+    .characterBtn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(180deg,rgba(25, 126, 28, 0.8),rgba(108, 193, 111, 0.4),
+        rgba(108, 193, 111, 0.4),rgba(108, 193, 111, 0.4),rgba(108, 193, 111, 0.4),rgba(108, 193, 111, 0.4),
+        rgba(25, 126, 28, 0.8));
+        opacity: 0;
+        transition: opacity 0.6s ease-in-out;
+        z-index: -1;
+        box-shadow: 0 -10px 30px rgba(0,0,0, 0.7);
+        text-shadow: 0 0 5px;  
+    }
+    .returnBtn:hover{
+        border-width: 4px;
+        border-radius: 14px;
+        transform: scale(1.1);
+        box-shadow: 0 0 15px rgb(69, 0, 0);
+    }
+    .characterBtn:hover, .placeBtn:hover, .randombtn:hover {
+        border-width: 2px;
+        border-radius: 14px;
+        transform: scale(1.1);
+        box-shadow: 5px 0px 10px rgba(0,0,0, 0.7);
+        text-shadow: 0 0 5px;
+    }
+    .characterBtn:hover::after, .placeBtn:hover::after, .randombtn:hover::after, .returnBtn::after {
+        opacity: 1;
+    }
+    .characterBtn, .placeBtn, .randombtn, .returnBtn > * {
+        position: relative;
+        z-index: 1;
+    }
+
+/*-----------------Footer----------------------*/
+#footer {
+    height: 12vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    background-color: rgba(77, 79, 96, 0.5);
+    flex-shrink: 0; 
+    color: antiquewhite;
+    z-index: 1;
+    box-shadow: 0 -10px 30px rgba(0,0,0, 0.7);
+    transition: text-shadow 0.8s ease;
+}
+#footer.highlight-footer {
+   text-shadow: 0 0 12px rgb(255, 0, 0), 0 0 20px orange;
+}
+.info {
+    display: inline-flex;
+    justify-content: space-around;
+    width: 100%;
+    height: 79%;
+    font-size: 1.3em;
+}
+.date {
+    width: 100%;
+    height: 22%;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    font-size: 1.1em;
+    padding: 0;
+    margin: 0;
+}
+
+/*------------------------------Picture Page --------------------------------------------*/
+.picture-body{
+    display: inline-flex;
+    height: 100%;
+    width: 100%;
+}
+.picture-page{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    width: 85%;
+    background: #000000; /* Fallback background color */
+    background-image: linear-gradient(60deg,
+    rgba(17, 2, 54, 0.6), rgba(32, 24, 59, 0.5),rgba(43, 43, 57, 0.4),
+    rgba(32, 24, 59, 0.5), rgba(17, 2, 54, 0.6));
+    overflow-y: auto;
+    height: 100%;
+    transition: all 0.5s ease;
+}
+.holdFavCharClass, .holdCharClass, .holdPlaceClass, .holdFavPlace {
+    width: 100%;
+    height: 80%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.navigation{
+    background: #040021; 
+    background-image: linear-gradient(60deg,
+    rgba(17, 2, 54, 0.6), rgba(32, 24, 59, 0.5),rgba(43, 43, 57, 0.4),
+    rgba(32, 24, 59, 0.5), rgba(17, 2, 54, 0.6)),
+    linear-gradient(120deg,
+    rgba(60, 60, 66, 0.5), rgba(29, 29, 55, 0.6),rgba(17, 17, 67, 0.7),
+    rgba(29, 29, 55, 0.6), rgba(60, 60, 66, 0.502));
+    border-right: 2px solid rgb(133, 126, 126);
+    display: flex;
+    flex-direction: column;
+    width: 15%;
+    padding-top: 4%;
+    padding-bottom: 1%;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    filter: drop-shadow(6px 3px 10px rgba(0, 0, 0, 0.6));
+}
+.navTop{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 35%;
+    width: 100%;
+    gap: 5px;
+    flex-direction: column;
+}
+.navTop h2, h3 {
+    margin: 3px;
+}
+.navBottom{
+    height: 10%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    align-content: center;
+    flex-direction: column;
+}
+.favorite, .normal-pictures {
+    background-color: rgb(3, 0, 19);
+    min-height: 25%;
+    max-height: 90%;
+    flex-direction: column;
+    gap: 20px;
+    color: white;
+    margin-right: 20px;
+    margin-left: 20px;
+    transition: flex 0.5s ease;
+    border: 1px solid rgba(245, 245, 245, 0.1);
+    box-shadow:4px 3px 7px rgba(0, 255, 149, 0.1);
+    
+    overflow: scroll;
+    scrollbar-color: rgb(6, 109, 9) rgba(83, 91, 167, 0.29);
+    scrollbar-width: 10px;
+}
+.favorite-pic, .character-pic, .place-pic {
+    margin: 6px;
+    max-width: 28vh;
+    max-height: 30vh;
+    border: 5px solid rgb(14, 13, 36);
+    border-radius: 10px;
+    position: relative;
+}
+.imgDel {
+    position: absolute;
+    right: 3%;
+    top: 2%;
+    color: transparent;
+}
+.imgDel:hover {
+    color: wheat;
+    text-shadow: 2px 2px 4px black;
+    font-size: 2em;
+    cursor: pointer;
+}
+.imgDel:active {
+    text-shadow: 4px 4px 6px rgb(129, 2, 2);
+}
+.favorite-pic img, .character-pic img, .place-pic img {
+    width: 100%;
+    height: 100%;
+}
+.favorite-function, .normalPic-function{
+    display: inline-flex;
+    gap:20px;
+}
+.hide-show {
+    color: white;
+}
+.hide-show:hover {
+    text-shadow: 4px 3px 7px rgba(0, 255, 150, 0.4);
+    cursor: pointer;
+    transition: text-shadow 0.3s ease-in-out;
+}
+.pictures-h3, .favorite-h3 {
+    margin-left: 20px;
+    margin-top: 10px;
+    height: 10%;
+}
+.pictures-h3:hover, .favorite-h3:hover {
+    text-shadow: 4px 3px 7px rgba(0, 255, 150, 0.4);
+    transition: text-shadow 0.3s ease-in-out;
+    cursor: default;
+}
+.hide-show-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/*------------------------------- Random Button Arrow Pop-up ----------------------------------------------------*/
+:root {
+    --arrow-height: 8px; 
+}
+
+div.random-tooltip-no-wrapper {
+    position: fixed; 
+    background-color: #333;
+    color: white;
+    padding: 5px 8px;
+    border-radius: 4px;
+    width: 110px;
+    text-align: center;
+    z-index: 1000;
+    overflow-wrap: break-word;
+    transform: translateX(-50%); 
+}
+
+/* -------- The Pointy End --------- */
+.random-tooltip-no-wrapper::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    left: 50%;
+    top: 100%; 
+    transform: translateX(-50%); /* Centers the arrow */
+
+    border-left: var(--arrow-height) solid transparent;
+    border-right: var(--arrow-height) solid transparent;
+    border-top: var(--arrow-height) solid #333; 
+}
+
+/*-------------------- Main Page Responsive Changes -----------------------------*/
+@media (min-width: 401px) and (max-width: 800px) {
+    .header {
+        width: 90%; 
+        justify-content: space-around; 
+        min-height: 8vh;
+    }
+    .linkDiv {
+        max-width: 45%; 
+        width: auto;
+    }
+    .linkDiv p {
+        gap: 10px;
+        font-size: 1em;
+    }
+    .aboutDiv {
+        align-items: center; 
+        text-align: center;
+        width: 95%; 
+    }
+    .aboutDiv p {
+        width: 80%; 
+        font-size: 0.95em;
+    }
+    .introductionTitle {
+        text-align: center;
+        width: 80%;
+    }
+    .buttonList div {
+        width: 80%;
+        gap: 15px;
+        justify-content: center;
+    }
+    .info {
+        font-size: 1.1em;
+    }
+}

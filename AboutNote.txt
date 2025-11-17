@@ -1,0 +1,5 @@
+Install react = npm create vite@latest (or npm.cmd create vite@latest my-app) // creates latest version
+
+
+React start = npm dev run
+laravel start = php artisan serve
