@@ -14,11 +14,11 @@ function Footer({refProp}){
         <footer ref={refProp} id="footer" style={footerBack}>
             <div className="info">
                 <div className="creator-info">
-                    <p>Creator:</p>
+                    <p>Creator: Me</p>
                 </div>
                     
                 <div className="contacto-info">
-                    <p>Contact: </p>
+                    <p>Contact: magician4476</p>
                 </div>
             </div>
                 <div className="date">
